@@ -1,4 +1,50 @@
 {
-  "estudiantes": [],
-  "cursos": []
+  "estudiantes": [
+    {
+      "id": 1,
+      "nombre": "Andres Hernandez",
+      "email": "andres.hernandez@universidad.edu.co",
+      "carrera": "Ingeniería en Sistemas",
+      "semestre": 6
+    },
+    {
+      "id": 2,
+      "nombre": "Carolina Castro",
+      "email": "carolina.castro@universidad.edu.co",
+      "carrera": "Ingeniería en Financiera",
+      "semestre": 5
+    },
+    {
+      "id": 3,
+      "nombre": "Juan Perez",
+      "email": "juan.perez@universidad.edu.co",
+      "carrera": "Ingeniería en Mecánica",
+      "semestre": 4
+    }
+  ],
+  "profesores": [
+    {
+      "id": 1,
+      "nombre": "Dr. Luis Martinez",
+      "email": "luis.martinez@universidad.edu.co"
+    }
+  ],
+  "cursos": [
+    {
+      "id": 101,
+      "nombre": "Programación Avanzada",
+      "codigo": "CS301",
+      "credito": 3,
+      "profesor_id": 1,
+      "estudiantes_inscritos": [1, 2]
+    },
+    {
+      "id": 102,
+      "nombre": "Matemáticas Discretas",
+      "codigo": "MATH201",
+      "credito": 4,
+      "profesor_id": 1,
+      "estudiantes_inscritos": [2, 3]
+    }
+  ]
 }
