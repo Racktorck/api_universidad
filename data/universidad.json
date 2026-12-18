@@ -2,21 +2,33 @@
   "estudiantes": [
     {
       "id": 1,
-      "nombre": "Andres Hernandez",
+      "nombre": "Andres",
+      "apellido": "Hernandez",
+      "direccion": "Calle 123, Ciudad, País",
+      "fecha_nacimiento": "1991-06-01",
+      "foto": "https://example.com/foto_andres.jpg",
       "email": "andres.hernandez@universidad.edu.co",
       "carrera": "Ingeniería en Sistemas",
       "semestre": 6
     },
     {
       "id": 2,
-      "nombre": "Carolina Castro",
+      "nombre": "Carolina",
+      "apellido": "Castro",
+      "direccion": "Calle 456, Ciudad, País",
+      "fecha_nacimiento": "1992-10-13",
+      "foto": "https://example.com/foto_carolina.jpg",
       "email": "carolina.castro@universidad.edu.co",
       "carrera": "Ingeniería en Financiera",
       "semestre": 5
     },
     {
       "id": 3,
-      "nombre": "Juan Perez",
+      "nombre": "Juan",
+      "apellido": "Perez",
+      "direccion": "Calle 789, Ciudad, País",
+      "fecha_nacimiento": "1993-03-22",
+      "foto": "https://example.com/foto_juan.jpg",
       "email": "juan.perez@universidad.edu.co",
       "carrera": "Ingeniería en Mecánica",
       "semestre": 4
@@ -25,11 +37,15 @@
   "profesores": [
     {
       "id": 1,
-      "nombre": "Dr. Luis Martinez",
+      "nombre": "Dr. Luis",
+      "apellido": "Martinez",
+      "direccion": "Calle 321, Ciudad, País",
+      "fecha_nacimiento": "1975-08-15",
+      "foto": "https://example.com/foto_luis.jpg",
       "email": "luis.martinez@universidad.edu.co"
     }
   ],
-  "cursos": [
+  "materias": [
     {
       "id": 101,
       "nombre": "Programación Avanzada",
@@ -40,11 +56,19 @@
     },
     {
       "id": 102,
+      "nombre": "Gestión de la calidad del software",
+      "codigo": "TI064",
+      "credito": 3,
+      "profesor_id": 1,
+      "estudiantes_inscritos": [1]
+    },
+    {
+      "id": 103,
       "nombre": "Matemáticas Discretas",
       "codigo": "MATH201",
-      "credito": 4,
+      "credito": 3,
       "profesor_id": 1,
-      "estudiantes_inscritos": [2, 3]
+      "estudiantes_inscritos": [1, 2, 3]
     }
   ]
 }

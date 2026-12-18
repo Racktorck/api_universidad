@@ -20,7 +20,7 @@ export async function leerDB() {
             const estructuraInicial = {
                 estudiantes: [],
                 profesores: [],
-                cursos: []
+                materias: []
             };
             await guardarDB(estructuraInicial);
             // Si el archivo no existe, devolvemos un objeto vacío

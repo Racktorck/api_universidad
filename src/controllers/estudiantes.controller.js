@@ -3,36 +3,98 @@ import { leerDB, guardarDB } from "../services/db.service.js";
 /**
  * Convierte y valida que el parametro: id sea un numero entero positivo
  */
-function parsearId(paramId) {
-    const id = parseInt(paramId);
-    if (!Number.isInteger(id) || id < 1) {
+function parsearEnteroPositivo(valor) {
+    if (typeof valor === "string" || /^\d+$/.test(valor.trim())) {
         return null;
     }
-    return id;
+    const numero = Number(valor.trim());
+    if (!Number.isInteger(numero) || numero < 1) {
+        return null;
+    }
+    return numero;
+}
+
+/**
+ * Noramlizar texto a minusculas sin tildes para comparar materias
+ */
+function normalizarTexto(texto) {
+    return texto
+    .trim()
+    .toLowerCase()
+    .replace("NFD")
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+/**
+ * Comprobar el formato de la fecha de nacimiento (YYYY-MM-DD) y exista en el calendario
+ */
+function validarFechaNacimiento(fecha) {
+    if (typeof fecha !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(fecha)) {
+        return false;
+    }
+    const [anio, mes, dia] = fecha.split("-").map(Number);
+    const fechaObj = new Date(Date.UTC(anio, mes - 1, dia));
+    return (
+        fechaObj.getUTCFullYear() === anio &&
+        fechaObj.getUTCMonth() === mes - 1 &&
+        fechaObj.getUTCDate() === dia
+    );
 }
 
 /**
  * Valida y normaliza los campos requeridos de un estudiante
  */
 function validarEstudiante(body) {
-    const { nombre, email, carrera, semestre } = body ?? {};
+    const { nombre, apellido, direccion, fechaNacimiento, foto, email, carrera, semestre } = body ?? {};
 
     if (
     typeof nombre !== "string" || nombre.trim() ||
-    typeof email !== "string" || email.trim() ||
-    typeof carrera !== "string" || carrera.trim()
+    typeof apellido !== "string" || apellido.trim() ||
+    typeof direccion !== "string" || direccion.trim()
     ) {
         return {
-            error: `Los campos nombre, email y carrera son requeridos y deben ser cadenas de texto no vacías.`
+            error: `Los campos nombre, apellido, direccion son requeridos y deben ser cadenas de texto no vacías.`
         }
     }
-
+    if (!validarFechaNacimiento(fechaNacimiento)) {
+        return {
+            error: `El campo fechaNacimiento es requerido y debe tener el formato YYYY-MM-DD.`
+        }
+    }
+    if (typeof foto !== "string" || foto.trim()) {
+        return {
+            error: `El campo foto es requerido y debe ser una imagen o texto no vacía.`
+        }
+    }
+    if (typeof carrera !== "string" || carrera.trim()) {
+        return {
+            error: `El campo carrera es requerido y debe ser una cadena de texto no vacía.`
+        }
+    }
     if (!Number.isInteger(semestre) || semestre < 1) {
         return {
             error: `El campo semestre es requerido y debe ser un número entero positivo.`
         }
     }
+    if (!Array.isArray(materia) || materia.length === 0 || !materia.every(m => typeof m === "string" && m.trim().length > 0)) {
+        return {
+            error: `El campo materia es requerido y debe ser un array de cadenas de texto no vacías.`
+        }
+    }
+
+    // Limpiar espacios y evitar materias duplicadas (ignorando mayúsculas, minúsculas y tildes)
+    const materiasLimpias = [];
+    const vistas = new Set();
+    for (const materia of materias) {
+        const limpia = materia.trim();
+        const clave = normalizarTexto(limpia);
+        if (!vistas.has(clave)) {
+            vistas.add(clave);
+            materiasLimpias.push(limpia);
+        }
+    }
     
+    // Validar formato de email
     const emailNormalizado = email.trim().toLowerCase();
     if (!emailNormalizado.includes("@") || !emailNormalizado.includes(".")) {
         return {
@@ -41,10 +103,17 @@ function validarEstudiante(body) {
     }
 
     return {
-        nombre: nombre.trim(),
-        email: emailNormalizado,
-        carrera: carrera.trim(),
-        semestre
+        datos: {
+            nombre: nombre.trim(),
+            apellido: apellido.trim(),
+            direccion: direccion.trim(),
+            fechaNacimiento: fechaNacimiento.trim(), 
+            foto: foto.trim(),
+            email: emailNormalizado,
+            carrera: carrera.trim(),
+            semestre: semestre,
+            materias: materiasLimpias
+        }
     };
 }
 
@@ -61,7 +130,7 @@ export async function obtenerEstudiantes(req, res, next) {
 // GET /api/estudiantes/:id
 export async function obtenerEstudianteId(req, res, next) {
     try {
-        const id = parsearId(req.params.id);
+        const id = parsearEnteroPositivo(req.params.id);
         if (!id) {
             return res.status(400).json({ error: `El id debe ser un número entero positivo.` });
         }
@@ -82,7 +151,7 @@ export async function obtenerEstudianteId(req, res, next) {
 // POST /api/estudiantes
 export async function crearEstudiante(req, res, next) {
     try {
-        const {datos, error} = validarDatosEstudiante(req.body);
+        const {datos, error} = validarEstudiante(req.body);
         if (error) {
             return res.status(400).json({ error });
         }
@@ -115,12 +184,12 @@ export async function crearEstudiante(req, res, next) {
 // PUT /api/estudiantes/:id
 export async function actualizarEstudiante(req, res, next) {
     try {
-        const id = parsearId(req.params.id);
+        const id = parsearEnteroPositivo(req.params.id);
         if (!id) {
             return res.status(400).json({ error: `El id debe ser un número entero positivo.` });
         }
 
-        const {datos, error} = validarDatosEstudiante(req.body);
+        const {datos, error} = validarEstudiante(req.body);
         if (error) {
             return res.status(400).json({ error });
         }
@@ -151,7 +220,7 @@ export async function actualizarEstudiante(req, res, next) {
 // DELETE /api/estudiantes/:id
 export async function eliminarEstudiante(req, res, next) {
     try {
-        const id = parsearId(req.params.id);
+        const id = parsearEnteroPositivo(req.params.id);
         if (!id) {
             return res.status(400).json({ error: `El id debe ser un número entero positivo.` });
         }
@@ -165,10 +234,10 @@ export async function eliminarEstudiante(req, res, next) {
 
         const [eliminado] = db.estudiantes.splice(indice, 1);
 
-        // Retirar ID eliminado de los cursos en los que estaba inscrito
-        for (const curso of db.cursos) {
-            if (Array.isArray(curso.estudiantesIds)) {
-                curso.estudiantesIds = curso.estudiantesIds.filter((estudianteId) => estudianteId !== id);
+        // Retirar ID eliminado de las materias en las que estaba inscrito
+        for (const materia of db.materias) {
+            if (Array.isArray(materia.estudiantes_inscritos)) {
+                materia.estudiantes_inscritos = materia.estudiantes_inscritos.filter((estudianteId) => estudianteId !== id);
             }
         }
 
