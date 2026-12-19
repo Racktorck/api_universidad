@@ -12,8 +12,7 @@ app.get('/api/status', async (req, res, next) => {
     const db = await leerDB();
     res.json({ mensaje: 'API de Universidad funcionando correctamente', resumen: {
       totalEstudiantes: db.estudiantes.length,
-      totalProfesores: db.profesores.length,
-      totalCursos: db.cursos.length
+      totalMaterias: db.materias.length
     } });
   } catch (error) {
     next(error);

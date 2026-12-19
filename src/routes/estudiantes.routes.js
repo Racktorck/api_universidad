@@ -1,7 +1,9 @@
 import { Router } from "express";
 import { 
     obtenerEstudiantes,
-    obtenerEstudianteId,
+    obtenerEstudiantesPorSemestre,
+    obtenerEstudiantesPorMateria,
+    obtenerEstudiantePorId,
     crearEstudiante,
     actualizarEstudiante,
     eliminarEstudiante
@@ -10,7 +12,9 @@ import {
 const router = Router();
 
 router.get("/", obtenerEstudiantes);
-router.get("/:id", obtenerEstudianteId);
+router.get("/semestre/:semestre", obtenerEstudiantesPorSemestre);
+router.get("/materia/:materia", obtenerEstudiantesPorMateria);
+router.get("/:id", obtenerEstudiantePorId);
 router.post("/", crearEstudiante);
 router.put("/:id", actualizarEstudiante);
 router.delete("/:id", eliminarEstudiante);

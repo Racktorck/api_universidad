@@ -9,7 +9,12 @@
       "foto": "https://example.com/foto_andres.jpg",
       "email": "andres.hernandez@universidad.edu.co",
       "carrera": "Ingeniería en Sistemas",
-      "semestre": 6
+      "semestre": 6,
+      "materias": [
+        101,
+        102,
+        103
+      ]
     },
     {
       "id": 2,
@@ -20,7 +25,11 @@
       "foto": "https://example.com/foto_carolina.jpg",
       "email": "carolina.castro@universidad.edu.co",
       "carrera": "Ingeniería en Financiera",
-      "semestre": 5
+      "semestre": 5,
+      "materias": [
+        101,
+        102
+      ]
     },
     {
       "id": 3,
@@ -31,18 +40,25 @@
       "foto": "https://example.com/foto_juan.jpg",
       "email": "juan.perez@universidad.edu.co",
       "carrera": "Ingeniería en Mecánica",
-      "semestre": 4
-    }
-  ],
-  "profesores": [
+      "semestre": 4,
+      "materias": [
+        103
+      ]
+    },
     {
-      "id": 1,
-      "nombre": "Dr. Luis",
-      "apellido": "Martinez",
-      "direccion": "Calle 321, Ciudad, País",
-      "fecha_nacimiento": "1975-08-15",
-      "foto": "https://example.com/foto_luis.jpg",
-      "email": "luis.martinez@universidad.edu.co"
+      "id": 4,
+      "nombre": "Miguel",
+      "apellido": "Torres",
+      "direccion": "Calle 7 # 45-20",
+      "fechaNacimiento": "2003-08-19",
+      "foto": "https://example.com/fotos/miguel-torres.jpg",
+      "email": "miguel.torres@universidad.edu",
+      "carrera": "Ingeniería de Sistemas",
+      "semestre": 6,
+      "materias": [
+        101,
+        102
+      ]
     }
   ],
   "materias": [
@@ -50,25 +66,19 @@
       "id": 101,
       "nombre": "Programación Avanzada",
       "codigo": "CS301",
-      "credito": 3,
-      "profesor_id": 1,
-      "estudiantes_inscritos": [1, 2]
+      "credito": 3
     },
     {
       "id": 102,
       "nombre": "Gestión de la calidad del software",
       "codigo": "TI064",
-      "credito": 3,
-      "profesor_id": 1,
-      "estudiantes_inscritos": [1]
+      "credito": 3
     },
     {
       "id": 103,
       "nombre": "Matemáticas Discretas",
       "codigo": "MATH201",
-      "credito": 3,
-      "profesor_id": 1,
-      "estudiantes_inscritos": [1, 2, 3]
+      "credito": 3
     }
   ]
 }

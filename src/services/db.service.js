@@ -19,7 +19,6 @@ export async function leerDB() {
         if (error.code === 'ENOENT') {
             const estructuraInicial = {
                 estudiantes: [],
-                profesores: [],
                 materias: []
             };
             await guardarDB(estructuraInicial);
@@ -36,7 +35,7 @@ export async function leerDB() {
  */
 export async function guardarDB(data) {
     try {
-        // null, 2 para formatear el JSON con indentación de 2 espacios para lectura humana
+        // null, 2 para formatear el JSON con indentación de 2 espacios para facil lectura
         const jsonformateado = JSON.stringify(data, null, 2);
         await fs.writeFile(DB_PATH, jsonformateado, 'utf8');
     }
